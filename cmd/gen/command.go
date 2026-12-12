@@ -92,19 +92,6 @@ func New(config Config) (*cobra.Command, error) {
 		}
 	}
 
-	var janeinCmd *cobra.Command
-	{
-		c := janein.Config{
-			Stderr: config.Stderr,
-			Stdout: config.Stdout,
-		}
-
-		janeinCmd, err = janein.New(c)
-		if err != nil {
-			return nil, err
-		}
-	}
-
 	var fiftyfiveCmd *cobra.Command
 	{
 		c := fiftyfive.Config{
@@ -339,19 +326,6 @@ func New(config Config) (*cobra.Command, error) {
 		}
 	}
 
-	var euphonicCmd *cobra.Command
-	{
-		c := euphonic.Config{
-			Stderr: config.Stderr,
-			Stdout: config.Stdout,
-		}
-
-		euphonicCmd, err = euphonic.New(c)
-		if err != nil {
-			return nil, err
-		}
-	}
-
 	var woozooCmd *cobra.Command
 	{
 		c := woozoo.Config{
@@ -398,7 +372,7 @@ func New(config Config) (*cobra.Command, error) {
 	c.AddCommand(shiningCmd)
 	c.AddCommand(interruptionsCmd)
 	c.AddCommand(quadratCmd)
-	c.AddCommand(janeinCmd)
+	c.AddCommand(newCommand(janein.Spec))
 	c.AddCommand(fiftyfiveCmd)
 	c.AddCommand(ladysweatCmd)
 	c.AddCommand(modernhiveCmd)
@@ -417,7 +391,7 @@ func New(config Config) (*cobra.Command, error) {
 	c.AddCommand(nolockCmd)
 	c.AddCommand(pantheonCmd)
 	c.AddCommand(hex22Cmd)
-	c.AddCommand(euphonicCmd)
+	c.AddCommand(newCommand(euphonic.Spec))
 	c.AddCommand(woozooCmd)
 	c.AddCommand(trianglesCmd)
 

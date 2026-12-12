@@ -49,28 +49,13 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 func (r *runner) run(ctx context.Context, cmd *cobra.Command, args []string) error {
 	files := []input{
 		{
-			Path:         fmt.Sprintf("./cmd/gen/%s/command.go", r.flag.Name),
-			TemplateBody: scaffoldfiles.PatternCommandTemplate,
+			Path:         fmt.Sprintf("./cmd/gen/%s/pattern.go", r.flag.Name),
+			TemplateBody: scaffoldfiles.PatternTemplate,
 			TemplateData: *r.flag,
 		},
 		{
-			Path:         fmt.Sprintf("./cmd/gen/%s/command_test.go", r.flag.Name),
-			TemplateBody: scaffoldfiles.PatternCommandTestTemplate,
-			TemplateData: *r.flag,
-		},
-		{
-			Path:         fmt.Sprintf("./cmd/gen/%s/error.go", r.flag.Name),
-			TemplateBody: scaffoldfiles.PatternErrorTemplate,
-			TemplateData: *r.flag,
-		},
-		{
-			Path:         fmt.Sprintf("./cmd/gen/%s/flag.go", r.flag.Name),
-			TemplateBody: scaffoldfiles.PatternFlagTemplate,
-			TemplateData: *r.flag,
-		},
-		{
-			Path:         fmt.Sprintf("./cmd/gen/%s/runner.go", r.flag.Name),
-			TemplateBody: scaffoldfiles.PatternRunnerTemplate,
+			Path:         fmt.Sprintf("./cmd/gen/%s/pattern_test.go", r.flag.Name),
+			TemplateBody: scaffoldfiles.PatternTestTemplate,
 			TemplateData: *r.flag,
 		},
 	}
