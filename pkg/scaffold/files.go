@@ -52,9 +52,11 @@ var PatternCommandTestTemplate = `package {{ .Name }}
 
 import (
 	"fmt"
+	"path/filepath"
 	"strconv"
 	"testing"
 
+	"github.com/marcelmue/konstrukt/internal/svgtest"
 )
 
 func Test_command(t *testing.T) {
@@ -95,10 +97,8 @@ func Test_command(t *testing.T) {
 				t.Fatal("expected", nil, "got", err)
 			}
 
-			args := []string{}
-			if tc.filename != "" {
-				args = append(args, []string{"--filename", fmt.Sprintf("../../../samples/%s.svg", tc.filename)}...)
-			}
+			outputFilename := filepath.Join(t.TempDir(), tc.filename+".svg")
+			args := []string{"--filename", outputFilename}
 			if tc.c1 != "" {
 				args = append(args, []string{"--color1", tc.c1}...)
 			}
@@ -118,6 +118,8 @@ func Test_command(t *testing.T) {
 			if err != nil {
 				t.Fatal("expected", nil, "got", err)
 			}
+
+			svgtest.AssertFile(t, outputFilename, fmt.Sprintf("../../../samples/%s.svg", tc.filename))
 		})
 	}
 }
@@ -265,8 +267,7 @@ func (r *runner) run(ctx context.Context, cmd *cobra.Command, args []string) err
 	canvas.Rect(0, 0, width, height, "fill:"+c1)
 
 	// Add your implementation here!
-	canvas.Rect(0, 0, width, height, "fill:"+c1)
-
+	canvas.Rect(0, 0, width, height, "fill:"+c2)
 
 	canvas.End()
 

@@ -1,6 +1,6 @@
 # Notes for quick development of patterns
 
-- `svgplay` allows easy setup of a quick iteration framework: https://github.com/marcelmue/svgo/blob/master/svgplay/svgplay.go
+- `svgplay` allows easy setup of a quick iteration framework: https://github.com/MarcelMue/svgo/blob/7a3c8b57fecb7bee36eee443630bb30bffbb37fc/svgplay/svgplay.go
 - Using `shift+enter` to redraw the svgs in `svgplay` prevents lag
 - Transfer content after testing into `konstrukt`
 

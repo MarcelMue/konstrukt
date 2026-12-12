@@ -665,6 +665,10 @@ konstrukt gen triangles --color1 "#079992" --color2 "#ecf0f1" --color3 "#0c2461"
 
 </details>
 
+## Development
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, dependency policy, and instructions for adding patterns and updating samples.
+
 ## Guidelines
 
 Additions to this project should follow these guidelines:
