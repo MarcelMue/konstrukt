@@ -1,21 +1,17 @@
 package cmd
 
-import "github.com/giantswarm/microerror"
+import "errors"
 
-var invalidConfigError = &microerror.Error{
-	Kind: "invalidConfigError",
-}
+var invalidConfigError = errors.New("invalidConfigError")
 
 // IsInvalidConfig asserts invalidConfigError.
 func IsInvalidConfig(err error) bool {
-	return microerror.Cause(err) == invalidConfigError
+	return errors.Is(err, invalidConfigError)
 }
 
-var invalidFlagsError = &microerror.Error{
-	Kind: "invalidFlagsError",
-}
+var invalidFlagsError = errors.New("invalidFlagsError")
 
 // IsInvalidFlags asserts invalidFlagsError.
 func IsInvalidFlags(err error) bool {
-	return microerror.Cause(err) == invalidFlagsError
+	return errors.Is(err, invalidFlagsError)
 }

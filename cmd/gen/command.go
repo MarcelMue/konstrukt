@@ -4,8 +4,6 @@ import (
 	"io"
 	"os"
 
-	"github.com/giantswarm/microerror"
-	"github.com/giantswarm/micrologger"
 	"github.com/spf13/cobra"
 
 	"github.com/marcelmue/konstrukt/cmd/gen/blockplay"
@@ -41,15 +39,11 @@ const (
 )
 
 type Config struct {
-	Logger micrologger.Logger
 	Stderr io.Writer
 	Stdout io.Writer
 }
 
 func New(config Config) (*cobra.Command, error) {
-	if config.Logger == nil {
-		return nil, microerror.Maskf(invalidConfigError, "%T.Logger must not be empty", config)
-	}
 	if config.Stderr == nil {
 		config.Stderr = os.Stderr
 	}
@@ -62,350 +56,325 @@ func New(config Config) (*cobra.Command, error) {
 	var shiningCmd *cobra.Command
 	{
 		c := shining.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		shiningCmd, err = shining.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var interruptionsCmd *cobra.Command
 	{
 		c := interruptions.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		interruptionsCmd, err = interruptions.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var quadratCmd *cobra.Command
 	{
 		c := quadrat.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		quadratCmd, err = quadrat.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var janeinCmd *cobra.Command
 	{
 		c := janein.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		janeinCmd, err = janein.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var fiftyfiveCmd *cobra.Command
 	{
 		c := fiftyfive.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		fiftyfiveCmd, err = fiftyfive.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var ladysweatCmd *cobra.Command
 	{
 		c := ladysweat.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		ladysweatCmd, err = ladysweat.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var modernhiveCmd *cobra.Command
 	{
 		c := modernhive.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		modernhiveCmd, err = modernhive.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var swiss16Cmd *cobra.Command
 	{
 		c := swiss16.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		swiss16Cmd, err = swiss16.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var interlockingCmd *cobra.Command
 	{
 		c := interlocking.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		interlockingCmd, err = interlocking.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var whitegoldCmd *cobra.Command
 	{
 		c := whitegold.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		whitegoldCmd, err = whitegold.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var fallingdaggersCmd *cobra.Command
 	{
 		c := fallingdaggers.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		fallingdaggersCmd, err = fallingdaggers.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var whitegold2Cmd *cobra.Command
 	{
 		c := whitegold2.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		whitegold2Cmd, err = whitegold2.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var blockplayCmd *cobra.Command
 	{
 		c := blockplay.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		blockplayCmd, err = blockplay.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var blockplay2Cmd *cobra.Command
 	{
 		c := blockplay2.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		blockplay2Cmd, err = blockplay2.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var octolinesCmd *cobra.Command
 	{
 		c := octolines.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		octolinesCmd, err = octolines.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var qbertCmd *cobra.Command
 	{
 		c := qbert.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		qbertCmd, err = qbert.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var hourglassCmd *cobra.Command
 	{
 		c := hourglass.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		hourglassCmd, err = hourglass.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var wavesCmd *cobra.Command
 	{
 		c := waves.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		wavesCmd, err = waves.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var rivieraCmd *cobra.Command
 	{
 		c := riviera.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		rivieraCmd, err = riviera.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var nolockCmd *cobra.Command
 	{
 		c := nolock.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		nolockCmd, err = nolock.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var pantheonCmd *cobra.Command
 	{
 		c := pantheon.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		pantheonCmd, err = pantheon.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var hex22Cmd *cobra.Command
 	{
 		c := hex22.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		hex22Cmd, err = hex22.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var euphonicCmd *cobra.Command
 	{
 		c := euphonic.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		euphonicCmd, err = euphonic.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var woozooCmd *cobra.Command
 	{
 		c := woozoo.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		woozooCmd, err = woozoo.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
 	var trianglesCmd *cobra.Command
 	{
 		c := triangles.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		trianglesCmd, err = triangles.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
@@ -413,7 +382,6 @@ func New(config Config) (*cobra.Command, error) {
 
 	r := &runner{
 		flag:   f,
-		logger: config.Logger,
 		stderr: config.Stderr,
 		stdout: config.Stdout,
 	}

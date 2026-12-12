@@ -1,21 +1,17 @@
 package whitegold
 
-import "github.com/giantswarm/microerror"
+import "errors"
 
-var invalidConfigError = &microerror.Error{
-	Kind: "invalidConfigError",
-}
+var invalidConfigError = errors.New("invalidConfigError")
 
 // IsInvalidConfig asserts invalidConfigError.
 func IsInvalidConfig(err error) bool {
-	return microerror.Cause(err) == invalidConfigError
+	return errors.Is(err, invalidConfigError)
 }
 
-var invalidFlagError = &microerror.Error{
-	Kind: "invalidFlagError",
-}
+var invalidFlagError = errors.New("invalidFlagError")
 
 // IsInvalidFlag asserts invalidFlagError.
 func IsInvalidFlag(err error) bool {
-	return microerror.Cause(err) == invalidFlagError
+	return errors.Is(err, invalidFlagError)
 }

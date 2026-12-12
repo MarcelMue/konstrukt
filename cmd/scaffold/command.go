@@ -4,8 +4,6 @@ import (
 	"io"
 	"os"
 
-	"github.com/giantswarm/microerror"
-	"github.com/giantswarm/micrologger"
 	"github.com/spf13/cobra"
 
 	"github.com/marcelmue/konstrukt/cmd/scaffold/pattern"
@@ -17,15 +15,11 @@ const (
 )
 
 type Config struct {
-	Logger micrologger.Logger
 	Stderr io.Writer
 	Stdout io.Writer
 }
 
 func New(config Config) (*cobra.Command, error) {
-	if config.Logger == nil {
-		return nil, microerror.Maskf(invalidConfigError, "%T.Logger must not be empty", config)
-	}
 	if config.Stderr == nil {
 		config.Stderr = os.Stderr
 	}
@@ -38,14 +32,13 @@ func New(config Config) (*cobra.Command, error) {
 	var patternCmd *cobra.Command
 	{
 		c := pattern.Config{
-			Logger: config.Logger,
 			Stderr: config.Stderr,
 			Stdout: config.Stdout,
 		}
 
 		patternCmd, err = pattern.New(c)
 		if err != nil {
-			return nil, microerror.Mask(err)
+			return nil, err
 		}
 	}
 
@@ -53,7 +46,6 @@ func New(config Config) (*cobra.Command, error) {
 
 	r := &runner{
 		flag:   f,
-		logger: config.Logger,
 		stderr: config.Stderr,
 		stdout: config.Stdout,
 	}

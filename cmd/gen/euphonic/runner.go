@@ -7,8 +7,6 @@ import (
 	"math"
 	"os"
 
-	"github.com/giantswarm/microerror"
-	"github.com/giantswarm/micrologger"
 	svg "github.com/marcelmue/svgo"
 	"github.com/spf13/cobra"
 
@@ -18,7 +16,6 @@ import (
 
 type runner struct {
 	flag   *flag
-	logger micrologger.Logger
 	stdout io.Writer
 	stderr io.Writer
 }
@@ -28,7 +25,7 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 
 	err := r.flag.Validate()
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	if r.flag.Randomize {
@@ -43,7 +40,7 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 
 	err = r.run(ctx, cmd, args)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	return nil
@@ -52,7 +49,7 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 func (r *runner) run(ctx context.Context, cmd *cobra.Command, args []string) error {
 	f, err := os.Create(r.flag.Filename)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 	width, height := r.flag.Width, r.flag.Height
 	c1, c2, c3, c4, c5, c6 := r.flag.Color1, r.flag.Color2, r.flag.Color3, r.flag.Color4, r.flag.Color5, r.flag.Color6

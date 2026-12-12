@@ -5,7 +5,7 @@ updates:
   schedule:
     interval: weekly
     time: "04:00"
-  target-branch: master
+  target-branch: main
   reviewers:
   - MarcelMue
 - package-ecosystem: gomod

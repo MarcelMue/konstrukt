@@ -6,8 +6,6 @@ import (
 	"io"
 	"os"
 
-	"github.com/giantswarm/microerror"
-	"github.com/giantswarm/micrologger"
 	"github.com/spf13/cobra"
 )
 
@@ -17,15 +15,11 @@ const (
 )
 
 type Config struct {
-	Logger micrologger.Logger
 	Stderr io.Writer
 	Stdout io.Writer
 }
 
 func New(config Config) (*cobra.Command, error) {
-	if config.Logger == nil {
-		return nil, microerror.Maskf(invalidConfigError, "%T.Logger must not be empty", config)
-	}
 	if config.Stderr == nil {
 		config.Stderr = os.Stderr
 	}
@@ -37,7 +31,6 @@ func New(config Config) (*cobra.Command, error) {
 
 	r := &runner{
 		flag:   f,
-		logger: config.Logger,
 		stderr: config.Stderr,
 		stdout: config.Stdout,
 	}
@@ -62,7 +55,6 @@ import (
 	"strconv"
 	"testing"
 
-	"github.com/giantswarm/micrologger"
 )
 
 func Test_command(t *testing.T) {
@@ -96,21 +88,7 @@ func Test_command(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			t.Log(tc.name)
 
-			var err error
-
-			var logger micrologger.Logger
-			{
-				c := micrologger.Config{}
-
-				logger, err = micrologger.New(c)
-				if err != nil {
-					t.Fatal("expected", nil, "got", err)
-				}
-			}
-
-			c := Config{
-				Logger: logger,
-			}
+			c := Config{}
 
 			testCommand, err := New(c)
 			if err != nil {
@@ -147,31 +125,26 @@ func Test_command(t *testing.T) {
 
 var PatternErrorTemplate = `package {{ .Name }}
 
-import "github.com/giantswarm/microerror"
+import "errors"
 
-var invalidConfigError = &microerror.Error{
-	Kind: "invalidConfigError",
-}
+var invalidConfigError = errors.New("invalidConfigError")
 
 // IsInvalidConfig asserts invalidConfigError.
 func IsInvalidConfig(err error) bool {
-	return microerror.Cause(err) == invalidConfigError
+	return errors.Is(err, invalidConfigError)
 }
 
-var invalidFlagError = &microerror.Error{
-	Kind: "invalidFlagError",
-}
+var invalidFlagError = errors.New("invalidFlagError")
 
 // IsInvalidFlag asserts invalidFlagError.
 func IsInvalidFlag(err error) bool {
-	return microerror.Cause(err) == invalidFlagError
+	return errors.Is(err, invalidFlagError)
 }
 `
 
 var PatternFlagTemplate = `package {{ .Name }}
 
 import (
-	"github.com/giantswarm/microerror"
 	"github.com/spf13/cobra"
 
 	"github.com/marcelmue/konstrukt/pkg/validate"
@@ -216,19 +189,19 @@ func (f *flag) Init(cmd *cobra.Command) {
 func (f *flag) Validate() error {
 	if !validate.Color(f.Color1) {
 		validate.PrintFailure(flagColor1)
-		return microerror.Mask(invalidFlagError)
+		return invalidFlagError
 	}
 	if !validate.Color(f.Color2) {
 		validate.PrintFailure(flagColor2)
-		return microerror.Mask(invalidFlagError)
+		return invalidFlagError
 	}
 	if !validate.Size(f.Height) {
 		validate.PrintFailure(flagHeight)
-		return microerror.Mask(invalidFlagError)
+		return invalidFlagError
 	}
 	if !validate.Size(f.Width) {
 		validate.PrintFailure(flagWidth)
-		return microerror.Mask(invalidFlagError)
+		return invalidFlagError
 	}
 
 	return nil
@@ -243,8 +216,6 @@ import (
 	"io"
 	"os"
 
-	"github.com/giantswarm/microerror"
-	"github.com/giantswarm/micrologger"
 	svg "github.com/marcelmue/svgo"
 	"github.com/spf13/cobra"
 
@@ -254,7 +225,6 @@ import (
 
 type runner struct {
 	flag   *flag
-	logger micrologger.Logger
 	stdout io.Writer
 	stderr io.Writer
 }
@@ -264,7 +234,7 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 
 	err := r.flag.Validate()
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	if r.flag.Randomize {
@@ -275,7 +245,7 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 
 	err = r.run(ctx, cmd, args)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	return nil
@@ -284,7 +254,7 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 func (r *runner) run(ctx context.Context, cmd *cobra.Command, args []string) error {
 	f, err := os.Create(r.flag.Filename)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 	width, height := r.flag.Width, r.flag.Height
 	c1, c2 := r.flag.Color1, r.flag.Color2

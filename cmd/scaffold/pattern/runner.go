@@ -8,8 +8,6 @@ import (
 	"os"
 	"path"
 
-	"github.com/giantswarm/microerror"
-	"github.com/giantswarm/micrologger"
 	"github.com/spf13/cobra"
 
 	scaffoldfiles "github.com/marcelmue/konstrukt/pkg/scaffold"
@@ -17,7 +15,6 @@ import (
 
 type runner struct {
 	flag   *flag
-	logger micrologger.Logger
 	stdout io.Writer
 	stderr io.Writer
 }
@@ -38,12 +35,12 @@ func (r *runner) Run(cmd *cobra.Command, args []string) error {
 
 	err := r.flag.Validate()
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	err = r.run(ctx, cmd, args)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	return nil
@@ -81,7 +78,7 @@ func (r *runner) run(ctx context.Context, cmd *cobra.Command, args []string) err
 	for _, f := range files {
 		err := execute(ctx, f)
 		if err != nil {
-			return microerror.Mask(err)
+			return err
 		}
 	}
 
@@ -94,19 +91,19 @@ func execute(ctx context.Context, file input) error {
 		dir := path.Dir(file.Path)
 		err := os.MkdirAll(dir, 0755)
 		if err != nil {
-			return microerror.Mask(err)
+			return err
 		}
 	}
 
 	w, err := os.OpenFile(file.Path, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0644)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 	defer w.Close()
 
 	err = executeTemplate(ctx, w, file)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	return nil
@@ -119,12 +116,12 @@ func executeTemplate(ctx context.Context, w io.Writer, f input) error {
 
 	tmpl, err = tmpl.Parse(f.TemplateBody)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	err = tmpl.Execute(w, f.TemplateData)
 	if err != nil {
-		return microerror.Mask(err)
+		return err
 	}
 
 	return nil

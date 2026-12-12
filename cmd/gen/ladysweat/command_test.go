@@ -4,8 +4,6 @@ import (
 	"fmt"
 	"strconv"
 	"testing"
-
-	"github.com/giantswarm/micrologger"
 )
 
 func Test_command(t *testing.T) {
@@ -41,21 +39,7 @@ func Test_command(t *testing.T) {
 		t.Run(strconv.Itoa(i), func(t *testing.T) {
 			t.Log(tc.name)
 
-			var err error
-
-			var logger micrologger.Logger
-			{
-				c := micrologger.Config{}
-
-				logger, err = micrologger.New(c)
-				if err != nil {
-					t.Fatal("expected", nil, "got", err)
-				}
-			}
-
-			c := Config{
-				Logger: logger,
-			}
+			c := Config{}
 
 			testCommand, err := New(c)
 			if err != nil {
