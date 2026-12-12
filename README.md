@@ -1,6 +1,10 @@
 # konstrukt
 
-A simple commandline tool to generate SVGs roughly fitting the area of [concrete art](https://en.wikipedia.org/wiki/Concrete_art).
+A simple command-line tool to generate SVGs roughly fitting the area of [concrete art](https://en.wikipedia.org/wiki/Concrete_art).
+
+## Purpose
+
+Konstrukt generates SVG images that can stand alone as art or be integrated into other applications. Each generator produces a reusable, configurable design rather than a fixed-size illustration.
 
 ## Getting started
 
@@ -671,8 +675,14 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for development setup, checks, dependency
 
 ## Guidelines
 
-Additions to this project should follow these guidelines:
-- Patterns should be repeatable and scaleable.
-- Patterns should be constant across the generated SVG (e.g. no convex pattern).
-- All patterns should be made up of low count polygons (no curves or similar).
-- Accurate citation should be given if a pattern was inspired by an artwork or artist.
+All images and patterns added to this project must strictly follow these rules:
+
+- **Two-dimensional only.** Images must not use perspective or three-dimensional forms.
+- **Tessellation.** Every pattern or tiling must form a true tessellation of the canvas.
+- **Polygons only.** Images may contain only polygons, preferably with few vertices. Curves, circles, and other non-polygonal shapes are not allowed.
+- **Endless repetition.** The pattern must repeat indefinitely and fill any canvas size without breaking. Doubling the canvas must extend the design naturally rather than stretch it or expose a boundary. The composition must not have a center, middle point, or focal point; it must remain truly repeating.
+- **Configurable colors.** Patterns may use different color combinations, and their colors must be freely configurable rather than fixed by the design.
+
+Adherence to these rules is mandatory, but choosing which compliant patterns to include is purely subjective and based on preference.
+
+Accurate citations must be given when a pattern is inspired by an artwork or artist.
