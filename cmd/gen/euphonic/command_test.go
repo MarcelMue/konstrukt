@@ -71,10 +71,10 @@ func Test_command(t *testing.T) {
 			if tc.c4 != "" {
 				args = append(args, []string{"--color4", tc.c4}...)
 			}
-			if tc.c3 != "" {
+			if tc.c5 != "" {
 				args = append(args, []string{"--color5", tc.c5}...)
 			}
-			if tc.c4 != "" {
+			if tc.c6 != "" {
 				args = append(args, []string{"--color6", tc.c6}...)
 			}
 			if tc.height != 0 {
@@ -91,6 +91,7 @@ func Test_command(t *testing.T) {
 				t.Fatal("expected", nil, "got", err)
 			}
 
+			svgtest.AssertPolygons(t, outputFilename)
 			svgtest.AssertFile(t, outputFilename, fmt.Sprintf("../../../samples/%s.svg", tc.filename))
 		})
 	}

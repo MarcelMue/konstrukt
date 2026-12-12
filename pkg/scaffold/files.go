@@ -119,6 +119,7 @@ func Test_command(t *testing.T) {
 				t.Fatal("expected", nil, "got", err)
 			}
 
+			svgtest.AssertPolygons(t, outputFilename)
 			svgtest.AssertFile(t, outputFilename, fmt.Sprintf("../../../samples/%s.svg", tc.filename))
 		})
 	}

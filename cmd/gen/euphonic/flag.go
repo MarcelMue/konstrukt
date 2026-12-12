@@ -49,7 +49,7 @@ func (f *flag) Init(cmd *cobra.Command) {
 	cmd.Flags().StringVar(&f.Color3, flagColor3, "#e58e26", `Third color.`)
 	cmd.Flags().StringVar(&f.Color4, flagColor4, "#2c3e50", `Fourth color.`)
 	cmd.Flags().StringVar(&f.Color5, flagColor5, "#95a5a6", `Fifth color.`)
-	cmd.Flags().StringVar(&f.Color4, flagColor6, "#7f8c8d", `Sixth color.`)
+	cmd.Flags().StringVar(&f.Color6, flagColor6, "#7f8c8d", `Sixth color.`)
 
 	cmd.Flags().BoolVar(&f.Randomize, flagRandomize, false, "Randomize all colors in the pattern, ignore other color flags.")
 }
@@ -69,6 +69,14 @@ func (f *flag) Validate() error {
 	}
 	if !validate.Color(f.Color4) {
 		validate.PrintFailure(flagColor4)
+		return invalidFlagError
+	}
+	if !validate.Color(f.Color5) {
+		validate.PrintFailure(flagColor5)
+		return invalidFlagError
+	}
+	if !validate.Color(f.Color6) {
+		validate.PrintFailure(flagColor6)
 		return invalidFlagError
 	}
 	if !validate.Size(f.Height) {
