@@ -5,13 +5,11 @@ import (
 	"regexp"
 )
 
+var colorPattern = regexp.MustCompile(`^(?:(?:#|0x)(?:[a-fA-F0-9]{3}|[a-fA-F0-9]{6})|(?:rgb|hsl)a?\([^\)]*\))$`)
+
 // Color validates if a given string is a valid color.
 func Color(c string) bool {
-	match, err := regexp.MatchString(`(?:#|0x)(?:[a-f0-9]{3}|[a-f0-9]{6})\b|(?:rgb|hsl)a?\([^\)]*\)`, c)
-	if err != nil {
-		return false
-	}
-	return match
+	return colorPattern.MatchString(c)
 }
 
 // Size validates if a given int is a valid size.

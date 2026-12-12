@@ -28,18 +28,7 @@ func New(config Config) (*cobra.Command, error) {
 
 	var err error
 
-	var genCmd *cobra.Command
-	{
-		c := gen.Config{
-			Stderr: config.Stderr,
-			Stdout: config.Stdout,
-		}
-
-		genCmd, err = gen.New(c)
-		if err != nil {
-			return nil, err
-		}
-	}
+	genCmd := gen.New()
 
 	var scaffoldCmd *cobra.Command
 	{

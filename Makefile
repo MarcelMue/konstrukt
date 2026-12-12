@@ -37,7 +37,7 @@ fmt-check:
 	fi
 
 samples:
-	go test ./cmd/gen/... -count=1 -update
+	go test ./cmd/gen/*/ -count=1 -update
 
 lint-actions:
 	actionlint .github/workflows/*.yaml

@@ -14,7 +14,7 @@ import (
 )
 
 func TestCommandColorFlags(t *testing.T) {
-	for _, spec := range []pattern.Spec{janein.Spec, euphonic.Spec} {
+	for _, spec := range specs {
 		t.Run(spec.Name, func(t *testing.T) {
 			for i, expected := range spec.Colors {
 				cmd := newCommand(spec)

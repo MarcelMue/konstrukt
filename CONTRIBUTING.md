@@ -28,9 +28,15 @@ It runs tests, vet, build, formatting and module-tidiness checks, actionlint, go
 
 Individual targets are available as `make test`, `make vet`, `make build`, `make fmt-check`, `make lint-actions`, and `make vuln`.
 
+## Rendering architecture
+
+Each pattern defines a `pattern.Spec` and a `Draw` function in `cmd/gen/<pattern>/pattern.go`. The explicit registry in `cmd/gen/command.go` builds the CLI commands. Shared code in `pkg/pattern` handles options, validation, seeded random palettes, SVG metadata, `viewBox`, namespaced IDs, and writer errors.
+
+Use `pattern.Render(io.Writer)` when integrating a pattern into another application. Keep geometry in the pattern's `Draw` function and use the restricted `pattern.Canvas` rather than calling SVGO directly.
+
 ## Tests and samples
 
-Pattern tests generate SVGs in temporary directories and compare them byte-for-byte with the checked-in files in `samples/`. Normal test runs do not modify the repository.
+Pattern tests render into memory, check polygon and sizing invariants, and compare output byte-for-byte with the checked-in files in `samples/`. Normal test runs do not modify the repository.
 
 After an intentional rendering change, refresh and review the samples:
 
@@ -49,7 +55,7 @@ Scaffold the command and tests with:
 go run . scaffold pattern --name <name> --author <author>
 ```
 
-Review the generated command registration and tests, then add the README examples and samples. Update `pkg/scaffold/files.go` when changing conventions that newly generated patterns should follow.
+The scaffolder generates `pattern.go` and `pattern_test.go`. Add the new `Spec` to the registry in `cmd/gen/command.go`, then add README examples and run `make samples` to create the golden SVGs. Update `pkg/scaffold/files.go` when changing conventions that newly generated patterns should follow.
 
 Follow the [artistic guidelines](README.md#guidelines): patterns should be repeatable, scalable, constant across the SVG, use low-count polygons, and include accurate citations where applicable. `docs/dev.md` contains a small sketching example.
 

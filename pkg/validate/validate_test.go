@@ -26,6 +26,16 @@ func Test_Color(t *testing.T) {
 			input:    "f2f2f2",
 			expected: false,
 		},
+		{
+			name:     "case 3: uppercase hex format",
+			input:    "#F2F2F2",
+			expected: true,
+		},
+		{
+			name:     "case 4: trailing garbage",
+			input:    "#f2f2f2-invalid",
+			expected: false,
+		},
 	}
 
 	for i, tc := range testCases {

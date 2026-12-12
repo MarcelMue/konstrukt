@@ -87,6 +87,7 @@ All commands allow for the following flags:
       --height int        Height of the output file in pixels. (default 500)
   -h, --help              help
       --randomize         Randomize all colors in the pattern, ignore other color flags.
+      --seed int          Seed used for reproducible random colors.
       --width int         Width of the output file in pixels. (default 500)
 ```
 
