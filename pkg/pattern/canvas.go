@@ -66,38 +66,84 @@ func (c *Canvas) Translatef64(x, y float64, f func()) { c.svg.Translatef64(x, y,
 
 func (c *Canvas) ScaleXY(x, y float64, f func()) { c.svg.ScaleXY(x, y, f) }
 
-// Lines renders open line segments as filled polygons instead of SVG
-// polylines. Interior joints are filled with square polygons.
+// Lines renders an open line as one filled polygon with mitered joints,
+// matching SVG's default stroke geometry without emitting a polyline.
 func (c *Canvas) Lines(x, y []int, width int, style ...string) {
 	if len(x) != len(y) || len(x) < 2 || width <= 0 {
 		return
 	}
 
-	for i := 0; i < len(x)-1; i++ {
-		x1, y1 := float64(x[i]), float64(y[i])
-		x2, y2 := float64(x[i+1]), float64(y[i+1])
-		dx, dy := x2-x1, y2-y1
-		length := math.Hypot(dx, dy)
-		if length == 0 {
-			continue
+	points := make([]linePoint, 0, len(x))
+	for i := range x {
+		point := linePoint{float64(x[i]), float64(y[i])}
+		if len(points) == 0 || points[len(points)-1] != point {
+			points = append(points, point)
 		}
-
-		nx := -dy / length * float64(width) / 2
-		ny := dx / length * float64(width) / 2
-		c.Polygonf64(
-			[]float64{x1 + nx, x1 - nx, x2 - nx, x2 + nx},
-			[]float64{y1 + ny, y1 - ny, y2 - ny, y2 + ny},
-			style...,
-		)
+	}
+	if len(points) < 2 {
+		return
 	}
 
 	half := float64(width) / 2
-	for i := 1; i < len(x)-1; i++ {
-		x0, y0 := float64(x[i]), float64(y[i])
-		c.Polygonf64(
-			[]float64{x0 - half, x0 - half, x0 + half, x0 + half},
-			[]float64{y0 - half, y0 + half, y0 + half, y0 - half},
-			style...,
-		)
+	left := make([]linePoint, len(points))
+	right := make([]linePoint, len(points))
+	for i, current := range points {
+		switch i {
+		case 0:
+			normal := unitNormal(points[0], points[1])
+			left[i] = current.offset(normal, half)
+			right[i] = current.offset(normal, -half)
+		case len(points) - 1:
+			normal := unitNormal(points[i-1], points[i])
+			left[i] = current.offset(normal, half)
+			right[i] = current.offset(normal, -half)
+		default:
+			left[i] = miterJoin(points[i-1], current, points[i+1], half)
+			right[i] = miterJoin(points[i-1], current, points[i+1], -half)
+		}
 	}
+
+	xs := make([]float64, 0, len(points)*2)
+	ys := make([]float64, 0, len(points)*2)
+	for _, point := range left {
+		xs, ys = append(xs, point.x), append(ys, point.y)
+	}
+	for i := len(right) - 1; i >= 0; i-- {
+		xs, ys = append(xs, right[i].x), append(ys, right[i].y)
+	}
+	c.Polygonf64(xs, ys, style...)
+}
+
+type linePoint struct {
+	x float64
+	y float64
+}
+
+func (p linePoint) offset(normal linePoint, distance float64) linePoint {
+	return linePoint{p.x + normal.x*distance, p.y + normal.y*distance}
+}
+
+func unitNormal(start, end linePoint) linePoint {
+	dx, dy := end.x-start.x, end.y-start.y
+	length := math.Hypot(dx, dy)
+	return linePoint{-dy / length, dx / length}
+}
+
+func miterJoin(previous, current, next linePoint, distance float64) linePoint {
+	previousNormal := unitNormal(previous, current)
+	nextNormal := unitNormal(current, next)
+	p := current.offset(previousNormal, distance)
+	q := current.offset(nextNormal, distance)
+	d := linePoint{current.x - previous.x, current.y - previous.y}
+	e := linePoint{next.x - current.x, next.y - current.y}
+	denominator := d.x*e.y - d.y*e.x
+	if math.Abs(denominator) < 1e-9 {
+		return current.offset(linePoint{
+			(previousNormal.x + nextNormal.x) / 2,
+			(previousNormal.y + nextNormal.y) / 2,
+		}, distance)
+	}
+
+	t := ((q.x-p.x)*e.y - (q.y-p.y)*e.x) / denominator
+	return linePoint{p.x + t*d.x, p.y + t*d.y}
 }

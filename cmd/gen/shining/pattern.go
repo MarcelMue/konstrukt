@@ -19,7 +19,7 @@ func draw(canvas *pattern.Canvas, opts pattern.Options) error {
 	canvas.Def(func() {
 		canvas.Gid("unit", func() {
 			canvas.Lines(xl, yl, 12, "fill:"+opts.Colors[2])
-			canvas.Polygon(xp, yp)
+			canvas.Polygon(xp, yp, "stroke:"+opts.Colors[2]+";stroke-width:12")
 		})
 		canvas.Gid("runit", func() {
 			canvas.TranslateRotate(150, 180, 180, func() {

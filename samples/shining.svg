@@ -8,14 +8,8 @@
 <desc>Generated with https://github.com/marcelmue/konstrukt | Draws a carpet design by David Nightingale Hicks. Known in popular culture as the carpet featured in the movie &#39;The Shining&#39;. | colors: rgb(153,29,40),rgb(227,78,25),rgb(65,52,44)</desc>
 <defs>
 <g id="shining-unit">
-<polygon points="6.000000,100.000000 -6.000000,100.000000 -6.000000,40.000000 6.000000,40.000000" style="fill:rgb(65,52,44)" />
-<polygon points="3.086975,45.144958 -3.086975,34.855042 46.913025,4.855042 53.086975,15.144958" style="fill:rgb(65,52,44)" />
-<polygon points="46.913025,15.144958 53.086975,4.855042 103.086975,34.855042 96.913025,45.144958" style="fill:rgb(65,52,44)" />
-<polygon points="94.000000,40.000000 106.000000,40.000000 106.000000,100.000000 94.000000,100.000000" style="fill:rgb(65,52,44)" />
-<polygon points="-6.000000,34.000000 -6.000000,46.000000 6.000000,46.000000 6.000000,34.000000" style="fill:rgb(65,52,44)" />
-<polygon points="44.000000,4.000000 44.000000,16.000000 56.000000,16.000000 56.000000,4.000000" style="fill:rgb(65,52,44)" />
-<polygon points="94.000000,34.000000 94.000000,46.000000 106.000000,46.000000 106.000000,34.000000" style="fill:rgb(65,52,44)" />
-<polygon points="50,40 70,50 70,75 50,85 30,75 30,50" />
+<polygon points="6.000000,100.000000 6.000000,43.397142 50.000000,16.997142 94.000000,43.397142 94.000000,100.000000 106.000000,100.000000 106.000000,36.602858 50.000000,3.002858 -6.000000,36.602858 -6.000000,100.000000" style="fill:rgb(65,52,44)" />
+<polygon points="50,40 70,50 70,75 50,85 30,75 30,50" style="stroke:rgb(65,52,44);stroke-width:12" />
 </g>
 <g id="shining-runit">
 <g transform="translate(150,180) rotate(180)">
