@@ -120,7 +120,11 @@ type linePoint struct {
 }
 
 func (p linePoint) offset(normal linePoint, distance float64) linePoint {
-	return linePoint{p.x + normal.x*distance, p.y + normal.y*distance}
+	// Separate products from addition to prevent ARM64 FMA instructions from
+	// changing serialized coordinates across architectures.
+	x := float64(normal.x * distance)
+	y := float64(normal.y * distance)
+	return linePoint{p.x + x, p.y + y}
 }
 
 func unitNormal(start, end linePoint) linePoint {
@@ -136,7 +140,9 @@ func miterJoin(previous, current, next linePoint, distance float64) linePoint {
 	q := current.offset(nextNormal, distance)
 	d := linePoint{current.x - previous.x, current.y - previous.y}
 	e := linePoint{next.x - current.x, next.y - current.y}
-	denominator := d.x*e.y - d.y*e.x
+	dxey := float64(d.x * e.y)
+	dyex := float64(d.y * e.x)
+	denominator := dxey - dyex
 	if math.Abs(denominator) < 1e-9 {
 		return current.offset(linePoint{
 			(previousNormal.x + nextNormal.x) / 2,
@@ -144,6 +150,11 @@ func miterJoin(previous, current, next linePoint, distance float64) linePoint {
 		}, distance)
 	}
 
-	t := ((q.x-p.x)*e.y - (q.y-p.y)*e.x) / denominator
-	return linePoint{p.x + t*d.x, p.y + t*d.y}
+	qx, qy := q.x-p.x, q.y-p.y
+	numeratorX := float64(qx * e.y)
+	numeratorY := float64(qy * e.x)
+	t := (numeratorX - numeratorY) / denominator
+	x := float64(t * d.x)
+	y := float64(t * d.y)
+	return linePoint{p.x + x, p.y + y}
 }
